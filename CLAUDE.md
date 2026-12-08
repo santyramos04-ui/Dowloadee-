@@ -13,7 +13,6 @@ El dueño no programa: explicar todo en español sencillo y paso a paso.
 - Nunca subir claves: la clave de firma vive en GitHub Secrets; `secrets/` está en `.gitignore`.
 
 ## En pausa
-- **Windows (`escritorio/`)**: olvidado hasta que el dueño lo pida expresamente. No proponerlo, no modificarlo; el job `windows` del CI está apagado (`if: false`).
 - **«Mi servidor» (Jellyfin)**: escondido con `MOSTRAR_SERVIDOR = false` en `PeliculasScreen.kt` hasta que lo pida.
 
 ## Código
@@ -23,6 +22,9 @@ El dueño no programa: explicar todo en español sencillo y paso a paso.
 - Datos: `data/db` (descargas) y `data/lib` (biblioteca: suscripciones, historial, listas). Nunca borrar datos del usuario: cambios de tablas con migraciones.
 - Pruebas unitarias en `app/src/test`; las de red (`RedTest`) solo corren en CI con `-PredTests=1`.
 - Cambios de diseño grandes: preguntar antes.
+
+## Windows (`escritorio/`)
+- Reactivado en diciembre 2026 a pedido del dueño (lo usa en su PC). Compose Desktop + NewPipe + yt-dlp/ffmpeg/mpv/QuickJS (los baja `escritorio/scripts/herramientas.ps1` en el CI). El job `windows` del CI arma el instalador `RACQ-…-Windows.exe` y lo sube a la release (oficial o «prueba»). Mantener NewPipeExtractor igual que en la app.
 
 ## Mapa del código (`app/src/main/java/com/santyramos/mirador/`)
 - `extractor/Youtube.kt`: búsqueda, canales, listas, comentarios (NewPipe). Español forzado por extractor (`Localization("es","419")` + país CO); NewPipe solo acepta en-GB como idioma global.
